@@ -24,6 +24,20 @@ const markBody = (ink) => `
   <ellipse cx="50" cy="50" rx="30" ry="14" fill="none" stroke="${ink}" stroke-width="1.4" transform="rotate(-22 50 50)"/>
   <path fill="${ink}" d="${centred('M', 16, 50, 55.6)}"/>`;
 
+// The small mark, for 48 px and below (favicons, chat statuses). The same
+// ring, orbit and M, drawn heavier so they stay readable: the ring at 5.2, the
+// orbit at 3.2, and the M 1.6 times larger with a 0.8 stroke, still centred
+// where the M of the mark sits. The box is trimmed to the ring's outer edge.
+const mBox = font.getPath('M', 0, 55.6, 16).getBoundingBox();
+const mMid = (mBox.y1 + mBox.y2) / 2;
+const SMALL_M = 16 * 1.6;
+const smallBaseline = r(mMid + ((mBox.y2 - mBox.y1) * 1.6) / 2);
+const smallEdge = 50 - 34 - 2.6;
+const markSmallBody = (ink) => `
+  <circle cx="50" cy="50" r="34" fill="none" stroke="${ink}" stroke-width="5.2"/>
+  <ellipse cx="50" cy="50" rx="30" ry="14" fill="none" stroke="${ink}" stroke-width="3.2" transform="rotate(-22 50 50)"/>
+  <path fill="${ink}" stroke="${ink}" stroke-width="0.8" stroke-linejoin="round" d="${centred('M', SMALL_M, 50, smallBaseline)}"/>`;
+
 // The lockup, as in the site header: a 43 px mark, a 10 px gap and "Mru" at
 // 24 px, centred on the mark. In mark units, 1 px = 100 / 43.
 const px = 100 / 43;
@@ -53,6 +67,10 @@ for (const [name, ink] of [
 ]) {
   // "light" art is for light backgrounds (dark ink), "dark" art for dark ones.
   writeFileSync(new URL(`../mark/mru-mark-on-${name}.svg`, import.meta.url), svg([0, 0, 100, 100], markBody(ink), 'Mru mark'));
+  writeFileSync(
+    new URL(`../mark/mru-mark-small-on-${name}.svg`, import.meta.url),
+    svg([r(smallEdge), r(smallEdge), r(100 - 2 * smallEdge), r(100 - 2 * smallEdge)], markSmallBody(ink), 'Mru mark'),
+  );
   writeFileSync(
     new URL(`../lockup/mru-lockup-on-${name}.svg`, import.meta.url),
     svg([r(edge), r(edge), lockW, lockH], `${markBody(ink)}\n  <path fill="${ink}" d="${wordPath}"/>`, 'Mru'),
