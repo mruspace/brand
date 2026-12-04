@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="13.4 13.4 73.2 73.2" width="292.8" height="292.8" role="img" aria-label="Mru mark">
+  <circle cx="50" cy="50" r="34" fill="none" stroke="#16161a" stroke-width="5.2"/>
+  <ellipse cx="50" cy="50" rx="30" ry="14" fill="none" stroke="#16161a" stroke-width="3.2" transform="rotate(-22 50 50)"/>
+  <path fill="#16161a" stroke="#16161a" stroke-width="0.8" stroke-linejoin="round" d="M43.306 59.128L44.534 48.222L49.987 57.464L55.466 48.222L56.694 59.128L59.818 59.128L57.360 40.312L49.987 52.472L42.640 40.312L40.182 59.128L43.306 59.128Z"/>
+</svg>

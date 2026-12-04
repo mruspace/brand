@@ -10,6 +10,7 @@ Download everything: [main.zip](https://github.com/mruspace/brand/archive/refs/h
 | Folder | Files |
 | --- | --- |
 | `mark/` | The mark as SVG, and PNG at 512 and 1024 px. `on-light` has dark ink for light backgrounds; `on-dark` has light ink for dark backgrounds. Transparent. |
+| `mark/` (small) | The small mark, `mru-mark-small-*`, for 48 px and below: SVG, and PNG at 64 and 128 px. Same two versions. Transparent. |
 | `lockup/` | The mark with the word "Mru", as SVG and PNG. Same two versions. |
 | `wordmark/` | The names alone, with no mark: "Mru", "Mru Aerospace", "Mru Field" and "Mru Flight". SVG and PNG, same two versions. |
 | `motion/` | The animated mark, as GIF and MP4. `mru` is for dark backgrounds, `mru-light` for light ones. |
@@ -36,6 +37,9 @@ Every letter in the SVGs is an outline, so they look the same without the font.
 
 - Keep clear space around the mark of at least half the ring's diameter.
 - Use the mark at 16 px or larger, and the lockup at 24 px tall or larger.
+- At 48 px and below, use the small mark, for example in a favicon or a chat status.
+  It has the same ring, orbit and M with heavier lines and a larger M, so it
+  stays readable. Above 48 px, use the mark.
 - Use the "Mru" wordmark where the mark cannot go. Use "Mru Aerospace" for
   the company, for example in a document or a listing. Use "Mru Field" and
   "Mru Flight" for the products.
@@ -58,3 +62,5 @@ npm run build       # outlined SVGs, from fonts/jost-500.ttf
 
 The geometry matches the mark on mru.space: a 100-unit box, a ring of radius
 34, an orbit of 30 by 14 at -22 degrees, and an M in Jost 500 at 16 units.
+The small mark draws the ring at 5.2 units, the orbit at 3.2 and the M 1.6
+times larger with a 0.8 stroke, in a box trimmed to the ring's outer edge.
